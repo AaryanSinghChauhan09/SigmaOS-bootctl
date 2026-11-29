@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-bootctl"
+kind = "system_service"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-bootctl"
+license = "GPL-3.0-or-later"
+description = "Bootloader control and management for SigmaOS"
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["boot_management", "system_boot"]
+depends_on = ["sigmaos-ab-boot"]
+
+[maturity]
+status = "Stable"
+test_evidence = "Manual testing of bootloader operations"
+next_milestone = "Add secure boot integration"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]
