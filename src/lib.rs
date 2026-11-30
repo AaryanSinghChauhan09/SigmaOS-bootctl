@@ -237,4 +237,93 @@ mod tests {
         let loaded = BootctlManager::new(path).unwrap();
         assert_eq!(loaded.entries.len(), 1);
     }
+
+    #[test]
+    fn test_remove_nonexistent_entry() {
+        // Arrange
+        let temp_dir = tempdir().unwrap();
+        let path = temp_dir.path().join("bootctl.json");
+        let mut mgr = BootctlManager::new(path).unwrap();
+        // Act
+        let result = mgr.remove_entry("nonexistent");
+        // Assert
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_get_entry() {
+        // Arrange
+        let temp_dir = tempdir().unwrap();
+        let path = temp_dir.path().join("bootctl.json");
+        let mut mgr = BootctlManager::new(path).unwrap();
+        let entry = BootEntry {
+            id: "test".to_string(),
+            title: "Test".to_string(),
+            kernel: Some("/boot/vmlinuz".to_string()),
+            initrd: None,
+            options: None,
+            efi: None,
+            created_at: Utc::now(),
+        };
+        mgr.add_entry(entry).unwrap();
+        // Act
+        let found = mgr.get_entry("test");
+        // Assert
+        assert!(found.is_some());
+        assert_eq!(found.unwrap().title, "Test");
+    }
+
+    #[test]
+    fn test_list_entries() {
+        // Arrange
+        let temp_dir = tempdir().unwrap();
+        let path = temp_dir.path().join("bootctl.json");
+        let mut mgr = BootctlManager::new(path).unwrap();
+        let entry1 = BootEntry {
+            id: "entry1".to_string(),
+            title: "Entry 1".to_string(),
+            kernel: None,
+            initrd: None,
+            options: None,
+            efi: None,
+            created_at: Utc::now(),
+        };
+        let entry2 = BootEntry {
+            id: "entry2".to_string(),
+            title: "Entry 2".to_string(),
+            kernel: None,
+            initrd: None,
+            options: None,
+            efi: None,
+            created_at: Utc::now(),
+        };
+        mgr.add_entry(entry1).unwrap();
+        mgr.add_entry(entry2).unwrap();
+        // Act
+        let entries = mgr.list_entries();
+        // Assert
+        assert_eq!(entries.len(), 2);
+    }
+
+    #[test]
+    fn test_status_output() {
+        // Arrange
+        let temp_dir = tempdir().unwrap();
+        let path = temp_dir.path().join("bootctl.json");
+        let mgr = BootctlManager::new(path).unwrap();
+        // Act
+        let status = mgr.status();
+        // Assert
+        assert!(status.contains("Bootloader"));
+        assert!(status.contains("Config"));
+        assert!(status.contains("Entries count"));
+    }
+
+    #[test]
+    fn test_bootloader_type_values() {
+        // Arrange / Assert
+        assert_eq!(BootloaderType::SystemdBoot, BootloaderType::SystemdBoot);
+        assert_eq!(BootloaderType::Grub, BootloaderType::Grub);
+        assert_eq!(BootloaderType::Syslinux, BootloaderType::Syslinux);
+    }
 }
