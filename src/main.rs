@@ -1,7 +1,7 @@
-use sigmaos_bootctl::{BootctlManager, BootEntry};
+use chrono::Utc;
+use sigmaos_bootctl::{BootEntry, BootctlManager};
 use std::path::PathBuf;
 use std::process;
-use chrono::Utc;
 
 fn state_path() -> PathBuf {
     dirs::state_dir()
@@ -57,23 +57,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             while i < args.len() {
                 match args[i].as_str() {
                     "--title" => {
-                        title = Some(args[i+1].clone());
+                        title = Some(args[i + 1].clone());
                         i += 2;
                     }
                     "--kernel" => {
-                        kernel = Some(args[i+1].clone());
+                        kernel = Some(args[i + 1].clone());
                         i += 2;
                     }
                     "--initrd" => {
-                        initrd = Some(args[i+1].clone());
+                        initrd = Some(args[i + 1].clone());
                         i += 2;
                     }
                     "--options" => {
-                        options = Some(args[i+1].clone());
+                        options = Some(args[i + 1].clone());
                         i += 2;
                     }
                     "--efi" => {
-                        efi = Some(args[i+1].clone());
+                        efi = Some(args[i + 1].clone());
                         i += 2;
                     }
                     _ => {

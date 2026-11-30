@@ -72,14 +72,17 @@ impl BootctlManager {
         let mut config_path = PathBuf::from("/boot/loader.conf");
 
         // Detect bootloader
-        if PathBuf::from("/boot/EFI/systemd").exists() || PathBuf::from("/efi/EFI/systemd").exists() {
+        if PathBuf::from("/boot/EFI/systemd").exists() || PathBuf::from("/efi/EFI/systemd").exists()
+        {
             bootloader = Some(BootloaderType::SystemdBoot);
             entries_dir = PathBuf::from("/boot/EFI/systemd");
             if !entries_dir.exists() {
                 entries_dir = PathBuf::from("/efi/EFI/systemd");
             }
             config_path = entries_dir.join("loader.conf");
-        } else if PathBuf::from("/boot/grub/grub.cfg").exists() || PathBuf::from("/boot/EFI/grub/grub.cfg").exists() {
+        } else if PathBuf::from("/boot/grub/grub.cfg").exists()
+            || PathBuf::from("/boot/EFI/grub/grub.cfg").exists()
+        {
             bootloader = Some(BootloaderType::Grub);
             entries_dir = PathBuf::from("/boot/grub");
             config_path = PathBuf::from("/boot/grub/grub.cfg");
@@ -103,7 +106,13 @@ impl BootctlManager {
             }
         }
 
-        Ok(Self { bootloader, entries_dir, config_path, entries, state_path })
+        Ok(Self {
+            bootloader,
+            entries_dir,
+            config_path,
+            entries,
+            state_path,
+        })
     }
 
     /// Persists state to disk.
@@ -131,7 +140,9 @@ impl BootctlManager {
 
     /// Removes a boot entry.
     pub fn remove_entry(&mut self, id: &str) -> Result<(), BootctlError> {
-        self.entries.remove(id).ok_or_else(|| BootctlError::CommandFailed(format!("Entry not found: {}", id)))?;
+        self.entries
+            .remove(id)
+            .ok_or_else(|| BootctlError::CommandFailed(format!("Entry not found: {}", id)))?;
         Ok(())
     }
 
@@ -158,7 +169,9 @@ impl BootctlManager {
     /// Sets default boot entry.
     pub fn set_default(&self, id: &str) -> Result<(), BootctlError> {
         if self.bootloader != Some(BootloaderType::SystemdBoot) {
-            return Err(BootctlError::CommandFailed("Only systemd-boot supports setting default via this tool".into()));
+            return Err(BootctlError::CommandFailed(
+                "Only systemd-boot supports setting default via this tool".into(),
+            ));
         }
         if let Some(parent) = self.config_path.parent() {
             fs::create_dir_all(parent)?;
