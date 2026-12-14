@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~466 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** ci: add least-privilege permissions (contents: read) (2026-12-07)
+- **Last commit:** chore: track contract files (CHANGELOG/SECURITY/wiki staging) (2026-12-14)
 - **Working tree:** clean
 
 ## Connection status
