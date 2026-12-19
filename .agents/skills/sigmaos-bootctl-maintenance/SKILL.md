@@ -1,6 +1,6 @@
 ---
 name: sigmaos-bootctl-maintenance
-description: Maintain SigmaOS-bootctl (sigmaos): Bootloader control and management for SigmaOS
+description: "Maintain SigmaOS-bootctl (sigmaos): Bootloader control and management for SigmaOS"
 ---
 
 # SigmaOS-bootctl Maintenance & Parity Skill
