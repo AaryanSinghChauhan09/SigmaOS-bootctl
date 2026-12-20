@@ -37,5 +37,5 @@ SigmaOS ships two base tracks (Arch pacman / Debian trixie apt). This component'
 - [ ] Mirror `bootctl` semantics for systemd-boot entries on both tracks;
       Debian installs must register entries via `kernel-install`/sd-boot
       conventions, not pacman hooks.
-- [ ] Enumerate ESP layout expected after d-i install (\`/boot/efi`,
-      `\`/efi`, removable-media fallback) matching the Debian e2e image.
+- [ ] Enumerate ESP layout expected after d-i install (`/boot/efi`,
+      ``/efi`, removable-media fallback) matching the Debian e2e image.
