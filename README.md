@@ -1,64 +1,53 @@
 # SigmaOS-bootctl
 
-Bootloader control and management for SigmaOS.
+Boot entry management for SigmaOS. Detects the installed bootloader
+(systemd-boot, GRUB, or syslinux), keeps a SigmaOS-side registry of
+boot entries, and can set the systemd-boot default entry.
 
-## Purpose
+- **Category:** System
+- **Language:** Rust
 
-Provides tools for managing the bootloader on SigmaOS systems. Inspired by Arch Linux's bootctl and systemd-boot integration, this component offers:
+## How it works
 
-- Boot entry management
-- Kernel image management
-- Bootloader configuration
-- Secure boot integration
-- Boot entry enumeration
-- Default entry selection
+`BootctlManager` probes `/boot` and `/efi` for `EFI/systemd`,
+`grub/grub.cfg`, and `syslinux.cfg` to identify the bootloader, then
+loads entry state from `$XDG_STATE_HOME/sigmaos/bootctl.json`
+(falling back to `/var/lib/sigmaos/bootctl.json`). Entries record a
+title, kernel path, optional initrd, kernel options, and an optional
+EFI stub path.
 
-## Features
+`default` writes `default <id>` + `timeout 5` into the detected
+systemd-boot `loader.conf`; it is rejected for GRUB/syslinux. Note the
+entry registry is SigmaOS-side state — `add`/`remove` do not rewrite
+GRUB or systemd-boot entry files.
 
-- **List**: Show all boot entries
-- **Status**: Show bootloader status
-- **Add**: Add new boot entry
-- **Remove**: Remove boot entry
-- **Default**: Set default boot entry
-- **Reboot**: Reboot into specific entry
-- **Update**: Update bootloader configuration
+## CLI
 
-## Usage
-
-```bash
-# List all boot entries
-sigmaos-bootctl list
-
-# Show bootloader status
-sigmaos-bootctl status
-
-# Add new boot entry
-sigmaos-bootctl add --title "SigmaOS" --kernel /boot/vmlinuz-linux --initrd /boot/initramfs-linux.img
-
-# Remove boot entry
-sigmaos-bootctl remove sigmaos-old
-
-# Set default entry
-sigmaos-bootctl default sigmaos
-
-# Reboot into specific entry
-sigmaos-bootctl reboot sigmaos
-
-# Update bootloader
-sigmaos-bootctl update
-
-# Show current kernel command line
-sigmaos-bootctl kernel-args
+```
+sigmaos-bootctl list                          # list registered entries
+sigmaos-bootctl status                        # detected bootloader + paths + count
+sigmaos-bootctl add --title <t> --kernel <k> [--initrd <i>] [--options <o>] [--efi <path>]
+sigmaos-bootctl remove <name>                 # remove entry by id
+sigmaos-bootctl default <name>                # set default (systemd-boot only)
+sigmaos-bootctl path                          # print state file path
 ```
 
-## Supported Bootloaders
+Entry ids are derived from the title (lowercased, spaces → dashes).
 
-- systemd-boot (UEFI)
-- GRUB (BIOS/UEFI)
-- Syslinux (BIOS)
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-ab-boot](https://github.com/AaryanSinghChauhan09/SigmaOS-ab-boot) — A/B boot management
-- [SigmaOS-sigma-bootloader](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-bootloader) — SigmaOS bootloader
+- [SigmaOS-ab-boot](https://github.com/AaryanSinghChauhan09/SigmaOS-ab-boot) — A/B boot slots
+- [SigmaOS-boot-manager](https://github.com/AaryanSinghChauhan09/SigmaOS-boot-manager) — boot menu/entry manager
+- [SigmaOS-grub](https://github.com/AaryanSinghChauhan09/SigmaOS-grub) — GRUB integration
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — ISO build system
