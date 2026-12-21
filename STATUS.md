@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  boot_management  system_boot
+- Provides:  `boot_management`, `system_boot`
 - Depends on:  sigmaos-ab-boot
 - Interconnect hook: `tools-sigmaos.sh`
 
