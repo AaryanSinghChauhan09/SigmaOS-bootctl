@@ -26,7 +26,7 @@ Use this skill whenever modifying `SigmaOS-bootctl` code, tests, manifests, or d
 ## 2. Current Status
 
 - **Working State:** Implemented — see STATUS.md
-- **Maturity:** See STATUS.md
+- **Maturity:** Stable
 - **Test Evidence:** See STATUS.md §1
 - **Next Milestone:** See STATUS.md §1
 - **CI Workflows:** see .github/workflows/
