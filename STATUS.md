@@ -39,3 +39,16 @@ SigmaOS ships two base tracks (Arch pacman / Debian trixie apt). This component'
       conventions, not pacman hooks.
 - [ ] Enumerate ESP layout expected after d-i install (`/boot/efi`,
       ``/efi`, removable-media fallback) matching the Debian e2e image.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Stable`
+- **Next milestone:** Add secure boot integration
+- **Test evidence:** Manual testing of bootloader operations
+- Declared next milestone: Add secure boot integration
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
