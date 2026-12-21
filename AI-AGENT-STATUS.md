@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~466 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: fix stray escape in STATUS.md (2026-12-20)
+- **Last commit:** docs(readme): replace invented commands with real CLI + behavior (2026-12-20)
 - **Working tree:** clean
 
 ## Connection status
