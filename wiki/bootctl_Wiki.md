@@ -6,7 +6,7 @@ Bootloader control and management for SigmaOS
 
 SigmaOS-bootctl is a SigmaOS component. **Kind:** system_service · **Category:** sigmaos
 
-**Provides:** `boot_management` `system_boot`
+**Provides:** `boot_management`, `system_boot`
 
 **Depends on:** `sigmaos-ab-boot`
 
