@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-bootctl
 - **Description:** Bootloader control and management for SigmaOS
-- **Implementation:** Rust — 2 source file(s), ~466 LOC + 1 shell script(s), ~77 LOC
+- **Implementation:** Rust — 2 source file(s), ~466 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** fix: align COMPONENT.toml version with crate version 0.1.0 (2026-12-22)
+- **Last commit:** fix: define root before repo_of so check resolves deps under set -u (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
