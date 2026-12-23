@@ -8,6 +8,7 @@ kind = "system_service"
 version = "0.1.0"
 format = "source"
 id = "sigmaos-bootctl"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "Bootloader control and management for SigmaOS"
 
