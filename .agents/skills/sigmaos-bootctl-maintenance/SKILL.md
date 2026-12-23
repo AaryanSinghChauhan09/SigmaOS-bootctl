@@ -21,7 +21,7 @@ Use this skill whenever modifying `SigmaOS-bootctl` code, tests, manifests, or d
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "boot_management", "system_boot" |
-| **Depends on** | "sigmaos-ab-boot" |
+| **Depends on** | "SigmaOS-ab-boot" |
 
 ## 2. Current Status
 
