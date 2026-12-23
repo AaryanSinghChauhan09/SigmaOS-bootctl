@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-bootctl"
+name = "SigmaOS-bootctl"
 kind = "system_service"
 version = "0.1.0"
 format = "source"
